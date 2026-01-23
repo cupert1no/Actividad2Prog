@@ -9,7 +9,7 @@ public interface InterfaceGestionRutas {
 	
     public void addRuta(Ruta ruta);
     
-    public void elinminarRuta(Ruta ruta);
+    public void eliminarRuta(Ruta ruta);
     
     public void eliminarRuta(int idRuta);
     
@@ -23,5 +23,7 @@ public interface InterfaceGestionRutas {
     public List<Ruta> rutasIntervaloFechas(LocalDate inicio, LocalDate fin);
     
     public Map<String, Long> totalKmPorTipoVehiculo();
+
+	Map<String, Long> totalKmPorVehiculo();
 
 }

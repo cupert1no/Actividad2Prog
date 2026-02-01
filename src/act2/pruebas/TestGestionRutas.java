@@ -1,0 +1,123 @@
+package act2.pruebas;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+
+// Importaciones de tus clases
+import act2.beans.Camion;
+import act2.beans.Empleado;
+import act2.beans.Furgoneta;
+import act2.beans.Ruta;
+import act2.logica.GestionRutas;
+import act2.logica.InterfaceGestionRutas;
+
+public class TestGestionRutas {
+
+    // Atributos estáticos
+    private static InterfaceGestionRutas irutas = new GestionRutas();
+    private static Scanner leer = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        
+        // 1. Cargamos datos de prueba
+        cargarDatosDePrueba();
+
+        // 2. Ejecutamos las pruebas (Ahora sí funcionarán porque los métodos están abajo)
+        System.out.println("====== INICIO TEST GESTIÓN RUTAS ======\n");
+
+        testListarPorEmpleado();
+        testListarPorVehiculo();
+        testListarPorDestino();
+        testListarPorIntervaloFechas();
+        
+        // Pruebas de Mapas
+        testMapaKmPorVehiculo();
+        testMapaKmPorTipoVehiculo(); // Este era el error de tu última captura
+
+        System.out.println("\n====== FIN DE LAS PRUEBAS ======");
+    }
+
+    /**
+     * Carga datos iniciales para las pruebas
+     */
+    private static void cargarDatosDePrueba() {
+        System.out.println("--> Cargando datos de prueba...");
+
+        // Empleados
+        Empleado emp1 = new Empleado("1111A", "Juan", "Perez", "juan@mail.com", "H");
+        Empleado emp2 = new Empleado("2222B", "Maria", "Gomez", "maria@mail.com", "M");
+
+        // Vehículos
+        Camion c1 = new Camion("CAM-123", "Volvo", "FH", 100000, 30.0, 20000, 15000, 4);
+        Furgoneta f1 = new Furgoneta("FUR-456", "Ford", "Transit", 50000, 10.0, 15.0, 5.0);
+
+        // Rutas
+        Ruta r1 = new Ruta(1, LocalDate.of(2023, 10, 1), "Sevilla", "Madrid", c1, emp1, 600.0, 10000.0);
+        Ruta r2 = new Ruta(2, LocalDate.of(2023, 10, 15), "Madrid", "Barcelona", f1, emp2, 800.0, 200.0);
+        Ruta r3 = new Ruta(3, LocalDate.of(2023, 11, 05), "Valencia", "Alicante", c1, emp1, 200.0, 5000.0);
+
+        irutas.addRuta(r1);
+        irutas.addRuta(r2);
+        irutas.addRuta(r3);
+        System.out.println("--> Datos cargados correctamente.\n");
+    }
+
+    // --- AQUÍ ESTÁN LOS MÉTODOS QUE TE FALTABAN ---
+
+    private static void testListarPorEmpleado() {
+        System.out.println("--- PRUEBA: Rutas por Empleado (1111A) ---");
+        List<Ruta> res = irutas.rutasPorEmpleado("1111A");
+        for (Ruta r : res) {
+            System.out.println("Ruta " + r.getIdRuta() + ": " + r.getOrigen() + " -> " + r.getDestino());
+        }
+        System.out.println();
+    }
+
+    private static void testListarPorVehiculo() {
+        System.out.println("--- PRUEBA: Rutas por Vehículo (CAM-123) ---");
+        // Asegúrate de usar el nombre correcto: rutasPorVehiculo o rutarPorVehiculo según tu Interfaz
+        List<Ruta> res = irutas.rutasPorVehiculo("CAM-123"); 
+        for (Ruta r : res) {
+            System.out.println("Ruta " + r.getIdRuta() + " | Km: " + r.getKmRecorridos());
+        }
+        System.out.println();
+    }
+
+    private static void testListarPorDestino() {
+        System.out.println("--- PRUEBA: Rutas por Destino (Madrid) ---");
+        List<Ruta> res = irutas.rutasPorDestino("Madrid");
+        for (Ruta r : res) {
+            System.out.println("Ruta " + r.getIdRuta() + " | Fecha: " + r.getFecha());
+        }
+        System.out.println();
+    }
+    
+    private static void testListarPorIntervaloFechas() {
+        System.out.println("--- PRUEBA: Rutas en Octubre 2023 ---");
+        List<Ruta> res = irutas.rutasIntervaloFechas(LocalDate.of(2023, 10, 1), LocalDate.of(2023, 10, 31));
+        for (Ruta r : res) {
+            System.out.println("Ruta " + r.getIdRuta() + " | Fecha: " + r.getFecha());
+        }
+        System.out.println();
+    }
+
+    private static void testMapaKmPorVehiculo() {
+        System.out.println("--- PRUEBA: Total Km por Matrícula ---");
+        Map<String, Long> mapa = irutas.totalKmPorVehiculo();
+        for (Map.Entry<String, Long> entry : mapa.entrySet()) {
+            System.out.println("Matrícula: " + entry.getKey() + " \t-> Total: " + entry.getValue() + " km");
+        }
+        System.out.println();
+    }
+
+    private static void testMapaKmPorTipoVehiculo() {
+        System.out.println("--- PRUEBA: Total Km por TIPO ---");
+        Map<String, Long> mapa = irutas.totalKmPorTipoVehiculo(); // Este método es el que te daba error antes
+        for (Map.Entry<String, Long> entry : mapa.entrySet()) {
+            System.out.println("Tipo: " + entry.getKey() + " \t\t-> Total: " + entry.getValue() + " km");
+        }
+        System.out.println();
+    }
+}

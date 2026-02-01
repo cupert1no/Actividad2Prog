@@ -15,6 +15,32 @@ public class Furgoneta extends Vehiculo {
 		
 	}
 
+	
+	
+	public double getVolumenCargaM3() {
+		return volumenCargaM3;
+	}
+
+
+
+	public void setVolumenCargaM3(double volumenCargaM3) {
+		this.volumenCargaM3 = volumenCargaM3;
+	}
+
+
+
+	public double getVolumenOcupadoM3() {
+		return volumenOcupadoM3;
+	}
+
+
+
+	public void setVolumenOcupadoM3(double volumenOcupadoM3) {
+		this.volumenOcupadoM3 = volumenOcupadoM3;
+	}
+
+
+
 	@Override
 	public double cargaDisponible() {
 		return this.volumenCargaM3 - this.volumenOcupadoM3;

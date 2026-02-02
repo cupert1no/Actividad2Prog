@@ -15,16 +15,13 @@ import act2.logica.InterfaceGestionRutas;
 
 public class TestGestionRutas {
 
-    // Atributos estáticos
     private static InterfaceGestionRutas irutas = new GestionRutas();
     private static Scanner leer = new Scanner(System.in);
 
     public static void main(String[] args) {
         
-        // 1. Cargamos datos de prueba
         cargarDatosDePrueba();
 
-        // 2. Ejecutamos las pruebas (Ahora sí funcionarán porque los métodos están abajo)
         System.out.println("====== INICIO TEST GESTIÓN RUTAS ======\n");
 
         testListarPorEmpleado();
@@ -32,16 +29,12 @@ public class TestGestionRutas {
         testListarPorDestino();
         testListarPorIntervaloFechas();
         
-        // Pruebas de Mapas
         testMapaKmPorVehiculo();
-        testMapaKmPorTipoVehiculo(); // Este era el error de tu última captura
+        testMapaKmPorTipoVehiculo();
 
         System.out.println("\n====== FIN DE LAS PRUEBAS ======");
     }
 
-    /**
-     * Carga datos iniciales para las pruebas
-     */
     private static void cargarDatosDePrueba() {
         System.out.println("--> Cargando datos de prueba...");
 
@@ -64,8 +57,6 @@ public class TestGestionRutas {
         System.out.println("--> Datos cargados correctamente.\n");
     }
 
-    // --- AQUÍ ESTÁN LOS MÉTODOS QUE TE FALTABAN ---
-
     private static void testListarPorEmpleado() {
         System.out.println("--- PRUEBA: Rutas por Empleado (1111A) ---");
         List<Ruta> res = irutas.rutasPorEmpleado("1111A");
@@ -77,7 +68,6 @@ public class TestGestionRutas {
 
     private static void testListarPorVehiculo() {
         System.out.println("--- PRUEBA: Rutas por Vehículo (CAM-123) ---");
-        // Asegúrate de usar el nombre correcto: rutasPorVehiculo o rutarPorVehiculo según tu Interfaz
         List<Ruta> res = irutas.rutasPorVehiculo("CAM-123"); 
         for (Ruta r : res) {
             System.out.println("Ruta " + r.getIdRuta() + " | Km: " + r.getKmRecorridos());
@@ -114,7 +104,7 @@ public class TestGestionRutas {
 
     private static void testMapaKmPorTipoVehiculo() {
         System.out.println("--- PRUEBA: Total Km por TIPO ---");
-        Map<String, Long> mapa = irutas.totalKmPorTipoVehiculo(); // Este método es el que te daba error antes
+        Map<String, Long> mapa = irutas.totalKmPorTipoVehiculo();
         for (Map.Entry<String, Long> entry : mapa.entrySet()) {
             System.out.println("Tipo: " + entry.getKey() + " \t\t-> Total: " + entry.getValue() + " km");
         }

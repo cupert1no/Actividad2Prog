@@ -10,6 +10,20 @@ import act2.beans.Vehiculo;
 
 public class TestHerencia {
 
+	
+	/* * ¡Buenas, Tomás! 
+	 * Para el desarrollo de esta actividad me he apoyado en Gemini como guía.
+	 * He implementado el uso de colecciones (List, Map y Map.Entry) y la API Java Time 
+	 * con LocalDate para la gestión de fechas.
+	 *
+	 * Además, he estado profundizando en conceptos de polimorfismo como el Casting 
+	 * (tanto Upcasting como Downcasting), el uso de 'instanceof' y el procesamiento 
+	 * de datos con Streams. Aunque la curva de aprendizaje está siendo exigente, 
+	 * estoy asimilando la lógica detrás de cada herramienta para entender el 
+	 * funcionamiento del código en su totalidad para poder ir poco a poco
+	 * haciendo todo yo desde 0.
+	 */
+
    
     private static List<Vehiculo> vehiculos;
     private static Scanner leer;
@@ -27,7 +41,7 @@ public class TestHerencia {
     }
 
     private static void cargarVehiculos() {
-        System.out.println("--- CARGANDO VEHÍCULOS ---");
+        System.out.println(" -CARGANDO VEHÍCULOS- ");
         
         Camion c1 = new Camion("1111-AAA", "Volvo", "FH16", 50000, 30.0, 25000, 20000, 4);
         Camion c2 = new Camion("2222-BBB", "Scania", "S500", 120000, 28.5, 24000, 5000, 4);
@@ -45,7 +59,7 @@ public class TestHerencia {
 
    
     private static void listarVehiculos() {
-        System.out.println("--- LISTADO GENERAL DE VEHÍCULOS ---");
+        System.out.println(" -LISTADO GENERAL DE VEHÍCULOS- ");
         for (Vehiculo v : vehiculos) {
             System.out.println("Vehículo: " + v.getMarca() + " " + v.getModelo() + 
                                " [" + v.getMatricula() + "]");
@@ -55,7 +69,7 @@ public class TestHerencia {
 
   
     private static void mostrarDatosEspecificos() {
-        System.out.println("--- DATOS ESPECÍFICOS (Downcasting) ---");
+        System.out.println(" -DATOS ESPECÍFICOS (Downcasting)- ");
         
         for (Vehiculo v : vehiculos) {
             System.out.print("Matrícula " + v.getMatricula() + ": ");
@@ -73,7 +87,7 @@ public class TestHerencia {
     }
 
     private static void mostrarCargaDisponible() {
-        System.out.println("--- CARGA DISPONIBLE (Polimorfismo) ---");
+        System.out.println(" -CARGA DISPONIBLE (Polimorfismo)- ");
         
         for (Vehiculo v : vehiculos) {
             double disponible = v.cargaDisponible();

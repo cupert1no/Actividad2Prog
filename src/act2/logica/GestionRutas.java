@@ -12,9 +12,12 @@ import act2.beans.Ruta;
 
 public class GestionRutas implements InterfaceGestionRutas {
 	
-	// Lista donde almacenamos todas las rutas en memoria
     private List<Ruta> rutas;
 
+    
+    
+    
+    
     public GestionRutas() {
         this.rutas = new ArrayList<>();
     }
@@ -58,37 +61,31 @@ public class GestionRutas implements InterfaceGestionRutas {
     @Override
     public List<Ruta> rutasIntervaloFechas(LocalDate inicio, LocalDate fin) {
         return rutas.stream()
-                // Filtramos que la fecha NO sea antes del inicio Y NO sea después del fin
                 .filter(r -> !r.getFecha().isBefore(inicio) && !r.getFecha().isAfter(fin))
                 .collect(Collectors.toList());
     }
 
-    // --- 3. MÉTODOS DE CÁLCULO Y AGRUPACIÓN (MAPAS) ---
-
     @Override
     public Map<String, Long> totalKmPorVehiculo() {
-        // Agrupamos por Matrícula y sumamos los Kilómetros
         return rutas.stream()
                 .collect(Collectors.groupingBy(
-                    r -> r.getVehiculoUsado().getMatricula(), // La CLAVE del mapa (Matrícula)
-                    Collectors.summingLong(r -> (long) r.getKmRecorridos()) // El VALOR (Suma de Km)
+                    r -> r.getVehiculoUsado().getMatricula(), 
+                    Collectors.summingLong(r -> (long) r.getKmRecorridos())
                 ));
     }
 
     @Override
     public Map<String, Long> totalKmPorTipoVehiculo() {
-        // Agrupamos por Tipo (Camión o Furgoneta) y sumamos Km
         return rutas.stream()
                 .collect(Collectors.groupingBy(
                     r -> {
-                        // Función clasificadora: decidimos si es CAMION o FURGONETA
                         if (r.getVehiculoUsado() instanceof Camion) {
                             return "CAMION";
                         } else {
                             return "FURGONETA";
                         }
                     },
-                    Collectors.summingLong(r -> (long) r.getKmRecorridos()) // Sumamos los Km
+                    Collectors.summingLong(r -> (long) r.getKmRecorridos()) 
                 ));
     }
 

@@ -14,6 +14,20 @@ import act2.logica.GestionRutas;
 import act2.logica.InterfaceGestionRutas;
 
 public class TestGestionRutas {
+	
+	
+	/* * ¡Buenas, Tomás! 
+	 * Para el desarrollo de esta actividad me he apoyado en Gemini como guía.
+	 * He implementado el uso de colecciones (List, Map y Map.Entry) y la API Java Time 
+	 * con LocalDate para la gestión de fechas.
+	 *
+	 * Además, he estado profundizando en conceptos de polimorfismo como el Casting 
+	 * (tanto Upcasting como Downcasting), el uso de 'instanceof' y el procesamiento 
+	 * de datos con Streams. Aunque la curva de aprendizaje está siendo exigente, 
+	 * estoy asimilando la lógica detrás de cada herramienta para entender el 
+	 * funcionamiento del código en su totalidad para poder ir poco a poco
+	 * haciendo todo yo desde 0.
+	 */
 
     private static InterfaceGestionRutas irutas = new GestionRutas();
     private static Scanner leer = new Scanner(System.in);
@@ -22,7 +36,7 @@ public class TestGestionRutas {
         
         cargarDatosDePrueba();
 
-        System.out.println("====== INICIO TEST GESTIÓN RUTAS ======\n");
+        System.out.println(" -INICIO TEST GESTIÓN RUTAS- \n");
 
         testListarPorEmpleado();
         testListarPorVehiculo();
@@ -32,15 +46,15 @@ public class TestGestionRutas {
         testMapaKmPorVehiculo();
         testMapaKmPorTipoVehiculo();
 
-        System.out.println("\n====== FIN DE LAS PRUEBAS ======");
+        System.out.println("\n -FIN DE LAS PRUEBAS- ");
     }
 
     private static void cargarDatosDePrueba() {
-        System.out.println("--> Cargando datos de prueba...");
+        System.out.println("Cargando datos de prueba.");
 
         // Empleados
-        Empleado emp1 = new Empleado("1111A", "Juan", "Perez", "juan@mail.com", "H");
-        Empleado emp2 = new Empleado("2222B", "Maria", "Gomez", "maria@mail.com", "M");
+        Empleado emp1 = new Empleado("1111A", "Javier", "de Rojas", "derojas@mail.com", "H");
+        Empleado emp2 = new Empleado("2222B", "Nerea", "Ortuño", "ortuno@mail.com", "M");
 
         // Vehículos
         Camion c1 = new Camion("CAM-123", "Volvo", "FH", 100000, 30.0, 20000, 15000, 4);
@@ -58,7 +72,7 @@ public class TestGestionRutas {
     }
 
     private static void testListarPorEmpleado() {
-        System.out.println("--- PRUEBA: Rutas por Empleado (1111A) ---");
+        System.out.println(" -PRUEBA: Rutas por Empleado (1111A)- ");
         List<Ruta> res = irutas.rutasPorEmpleado("1111A");
         for (Ruta r : res) {
             System.out.println("Ruta " + r.getIdRuta() + ": " + r.getOrigen() + " -> " + r.getDestino());
@@ -67,7 +81,7 @@ public class TestGestionRutas {
     }
 
     private static void testListarPorVehiculo() {
-        System.out.println("--- PRUEBA: Rutas por Vehículo (CAM-123) ---");
+        System.out.println(" -PRUEBA: Rutas por Vehículo (CAM-123)- ");
         List<Ruta> res = irutas.rutasPorVehiculo("CAM-123"); 
         for (Ruta r : res) {
             System.out.println("Ruta " + r.getIdRuta() + " | Km: " + r.getKmRecorridos());
@@ -76,7 +90,7 @@ public class TestGestionRutas {
     }
 
     private static void testListarPorDestino() {
-        System.out.println("--- PRUEBA: Rutas por Destino (Madrid) ---");
+        System.out.println(" -PRUEBA: Rutas por Destino (Madrid)- ");
         List<Ruta> res = irutas.rutasPorDestino("Madrid");
         for (Ruta r : res) {
             System.out.println("Ruta " + r.getIdRuta() + " | Fecha: " + r.getFecha());
@@ -85,7 +99,7 @@ public class TestGestionRutas {
     }
     
     private static void testListarPorIntervaloFechas() {
-        System.out.println("--- PRUEBA: Rutas en Octubre 2023 ---");
+        System.out.println(" -PRUEBA: Rutas en Octubre 2023- ");
         List<Ruta> res = irutas.rutasIntervaloFechas(LocalDate.of(2023, 10, 1), LocalDate.of(2023, 10, 31));
         for (Ruta r : res) {
             System.out.println("Ruta " + r.getIdRuta() + " | Fecha: " + r.getFecha());
@@ -94,7 +108,7 @@ public class TestGestionRutas {
     }
 
     private static void testMapaKmPorVehiculo() {
-        System.out.println("--- PRUEBA: Total Km por Matrícula ---");
+        System.out.println(" -PRUEBA: Total Km por Matrícula- ");
         Map<String, Long> mapa = irutas.totalKmPorVehiculo();
         for (Map.Entry<String, Long> entry : mapa.entrySet()) {
             System.out.println("Matrícula: " + entry.getKey() + " \t-> Total: " + entry.getValue() + " km");
@@ -103,7 +117,7 @@ public class TestGestionRutas {
     }
 
     private static void testMapaKmPorTipoVehiculo() {
-        System.out.println("--- PRUEBA: Total Km por TIPO ---");
+        System.out.println(" -PRUEBA: Total Km por TIPO- ");
         Map<String, Long> mapa = irutas.totalKmPorTipoVehiculo();
         for (Map.Entry<String, Long> entry : mapa.entrySet()) {
             System.out.println("Tipo: " + entry.getKey() + " \t\t-> Total: " + entry.getValue() + " km");

@@ -14,6 +14,9 @@ public interface InterfaceGestionRutas {
     public void eliminarRuta(int idRuta);
     
   
+    
+    
+    
     public List<Ruta> rutasPorEmpleado(String dni);
     
     public List<Ruta> rutasPorVehiculo(String matricula);
